@@ -5,3 +5,6 @@
 4. `npm install` then `npm run dev`. Admin: /admin
 5. Deploy: `npm run build` (Vercel/Netlify; SPA rewrite files included).
 Admin me: site settings (phone, WhatsApp, hero, live ON/OFF), hero slider, home video, properties, enquiries.
+
+## Browser routing
+The website uses hash routing for direct Chrome/Edge/Firefox compatibility. Pages open as `/#/properties`, `/#/about`, `/#/brochures`, `/#/contact`, `/#/admin/login`, and `/#/admin`; no server refresh or rewrite is required.
