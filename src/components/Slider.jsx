@@ -1,9 +1,18 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '../supabase'
+
+const fallbackSlides=[
+ {id:'1',title:'Your 3 BHK villa in Greater Noida West',subtitle:'Sector 12, Sunpura. Gated society, wide roads and 24x7 security.',image_url:'',sort:1},
+ {id:'2',title:'Premium independent villas',subtitle:'Modern 3 BHK homes planned for natural light, privacy and comfortable family living.',image_url:'',sort:2},
+ {id:'3',title:'Residential plots from 60 sq.yd.',subtitle:'Choose a well-connected plot in a secure, thoughtfully planned community.',image_url:'',sort:3},
+ {id:'4',title:'A brighter life for every family',subtitle:'Wide roads, temple, CCTV cameras and everyday amenities close to home.',image_url:'',sort:4},
+ {id:'5',title:'Book your site visit today',subtitle:'Explore villas and plots, compare plans and find the right home for your family.',image_url:'',sort:5}
+]
+
 export default function Slider({s}){
- const [slides,setSlides]=useState([]); const [i,setI]=useState(0)
- useEffect(()=>{supabase.from('slides').select('*').eq('active',true).order('sort').then(({data})=>setSlides(data||[]))},[])
+ const [slides,setSlides]=useState(fallbackSlides); const [i,setI]=useState(0)
+ useEffect(()=>{supabase.from('slides').select('*').eq('active',true).order('sort').then(({data})=>{if(data?.length){const managed=data.map((sl,k)=>({...sl,id:sl.id||`slide-${k}`})); setSlides(managed.length<5?[...managed,...fallbackSlides.filter(f=>!managed.some(m=>m.title===f.title))].slice(0,5):managed)}})},[])
  useEffect(()=>{if(slides.length<2)return; const t=setInterval(()=>setI(x=>(x+1)%slides.length),5000); return()=>clearInterval(t)},[slides])
  const cur=slides[i]
  const isVideo = url => /\.(mp4|webm|mov)(\?|$)/i.test(url||'')
@@ -19,4 +28,5 @@ export default function Slider({s}){
    <p className="mt-4 max-w-xl text-lg text-white/85">{cur?.subtitle||s.hero_sub}</p>
    <div className="mt-8 flex flex-wrap gap-3"><Link to="/properties" className="btn">Explore the community <span aria-hidden="true" className="ml-2">→</span></Link><Link to="/contact" className="btn-o">Book a site visit</Link></div>
    {slides.length>1&&<div className="mt-10 flex gap-2">{slides.map((_,k)=><button key={k} aria-label={`Slide ${k+1}`} onClick={()=>setI(k)} className={`h-2 rounded-full transition-all ${k===i?'w-10 bg-saffron':'w-2 bg-white/50'}`}/>)}</div>}
-  </div></section>}
+  </div></section>
+}

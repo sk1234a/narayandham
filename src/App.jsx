@@ -1,4 +1,4 @@
-import { Routes, Route, Outlet, useLocation } from 'react-router-dom'
+import { Routes, Route, Outlet, useLocation, Navigate } from 'react-router-dom'
 import { useEffect } from 'react'
 import Header from './components/Header'
 import Footer from './components/Footer'
@@ -20,4 +20,5 @@ export default function App(){
    <Route path="/brochures" element={<Brochures/>}/>
   </Route>
   <Route path="/admin/login" element={<Login/>}/><Route path="/admin" element={<Dashboard/>}/>
+  <Route path="*" element={<Navigate to="/" replace/>}/>
  </Routes>}
